@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Side Hustle Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1a1714;
+      --surface: #252220;
+      --surface-el: #2f2b28;
+      --primary: #e8a849;
+      --secondary: #c4785a;
+      --accent: #7eb89e;
+      --text: #f5f0e8;
+      --text-2: #a89f94;
+      --border: #3d3835;
+      --danger: #c97c7c;
+      --sidebar-w: 240px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      display: flex;
+      min-height: 100vh;
+    }
+    h1,h2,h3 { font-family: 'DM+Serif+Display', serif; font-weight: 700; letter-spacing: -0.3px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 18px; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 50;
+      transition: transform 250ms ease;
+    }
+    .sidebar-brand {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-brand h1 { font-size: 20px; color: var(--primary); }
+    .sidebar-brand p { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+    .sidebar-nav { flex: 1; padding: 12px 0; overflow-y: auto; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      border-left: 3px solid transparent;
+      transition: all 150ms ease;
+      user-select: none;
+    }
+    .nav-item:hover { color: var(--text); background: var(--surface-el); }
+    .nav-item.active { color: var(--primary); border-left-color: var(--primary); background: rgba(232,168,73,0.08); }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .sidebar-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-footer p { font-size: 11px; color: var(--text-2); }
+    .sidebar-footer .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .sidebar-footer .stat-val { color: var(--primary); font-family: 'JetBrains Mono', monospace; }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 200ms ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .card-header h2 { font-size: 20px; }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .stat-card .label { font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .stat-card .value { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 500; color: var(--primary); }
+    .stat-card .sub { font-size: 12px; color: var(--text-2); margin-top: 4px; }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 150ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #1a1714; }
+    .btn-primary:hover { background: #f0b65a; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,168,73,0.3); }
+    .btn-secondary { background: transparent; border: 2px solid var(--secondary); color: var(--secondary); }
+    .btn-secondary:hover { background: var(--secondary); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text-2); border: none; }
+    .btn-ghost:hover { color: var(--text); background: var(--surface-el); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 14px; font-size: 13px; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* Inputs */
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      transition: border-color 150ms;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-business { background: rgba(232,168,73,0.15); color: var(--primary); }
+    .badge-design { background: rgba(196,120,90,0.15); color: var(--secondary); }
+    .badge-printable { background: rgba(126,184,158,0.15); color: var(--accent); }
+    .badge-prompt { background: rgba(168,159,148,0.15); color: var(--text-2); }
+    .badge-published { background: rgba(126,184,158,0.15); color: var(--accent); }
+    .badge-draft { background: rgba(168,159,148,0.15); color: var(--text-2); }
+
+    /* Template Gallery */
+    .gallery-filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filter-btn { padding: 6px 16px; border: 1px solid var(--border); border-radius: 20px; background: transparent; color: var(--text-2); font-size: 13px; cursor: pointer; transition: all 150ms; font-family: 'Outfit', sans-serif; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--primary); color: var(--primary); background: rgba(232,168,73,0.08); }
+    .search-bar { margin-bottom: 20px; position: relative; }
+    .search-bar input { padding-left: 44px; }
+    .search-bar svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-2); width: 18px; }
+    .template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .template-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 200ms ease;
+      cursor: pointer;
+    }
+    .template-card:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    .template-thumb { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+    .template-body { padding: 16px; }
+    .template-body h3 { font-size: 16px; margin-bottom: 6px; }
+    .template-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .template-price { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 500; color: var(--primary); }
+
+    /* Wizard */
+    .wizard-progress { display: flex; gap: 8px; margin-bottom: 32px; }
+    .wizard-step { flex: 1; height: 4px; background: var(--border); border-radius: 2px; position: relative; overflow: hidden; }
+    .wizard-step.done { background: var(--accent); }
+    .wizard-step.active { background: var(--primary); }
+    .wizard-step-label { font-size: 12px; color: var(--text-2); margin-top: 8px; text-align: center; }
+    .wizard-step.active .wizard-step-label { color: var(--primary); font-weight: 600; }
+    .wizard-nav { display: flex; gap: 12px; margin-top: 28px; justify-content: space-between; }
+    .wizard-body { min-height: 300px; }
+    .checklist-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .checklist-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+    .product-summary { background: var(--surface-el); border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .product-summary-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .product-summary-row:last-child { border-bottom: none; }
+    .product-summary-row .label { color: var(--text-2); }
+    .product-summary-row .val { font-weight: 600; }
+
+    /* Package Builder */
+    .package-product-select { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; max-height: 300px; overflow-y: auto; }
+    .pkg-prod-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      cursor: pointer; transition: all 150ms;
+    }
+    .pkg-prod-item:hover { border-color: var(--primary); }
+    .pkg-prod-item.selected { border-color: var(--primary); background: rgba(232,168,73,0.08); }
+    .pkg-prod-item input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .pkg-savings { background: rgba(126,184,158,0.1); border: 1px solid var(--accent); border-radius: 8px; padding: 14px; margin-top: 16px; font-size: 14px; color: var(--accent); text-align: center; }
+
+    /* Pricing Calculator */
+    .calc-result { background: var(--surface-el); border-radius: 12px; padding: 24px; margin-top: 20px; }
+    .calc-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .calc-row:last-child { border-bottom: none; }
+    .calc-row .label { color: var(--text-2); }
+    .calc-row.total { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .calc-row .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* My Products Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; padding: 12px 16px; font-size: 12px; color: var(--text-2); text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    tr:hover td { background: var(--surface-el); }
+    .table-actions { display: flex; gap: 8px; }
+
+    /* Stats */
+    .chart-area { background: var(--surface-el); border-radius: 12px; padding: 20px; margin-top: 16px; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 160px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; min-height: 4px; transition: height 500ms ease; }
+    .bar-label { font-size: 10px; color: var(--text-2); }
+    .top-products { margin-top: 20px; }
+    .top-prod-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .top-prod-item:last-child { border-bottom: none; }
+    .category-breakdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+    .cat-chip { text-align: center; padding: 14px; background: var(--surface-el); border-radius: 8px; }
+    .cat-chip .cat-name { font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+    .cat-chip .cat-count { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 500; }
+
+    /* Settings */
+    .danger-zone { border: 1px solid var(--danger); border-radius: 12px; padding: 20px; margin-top: 20px; }
+    .danger-zone h3 { color: var(--danger); margin-bottom: 12px; }
+
+    /* Recent activity */
+    .activity-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+    .activity-text { flex: 1; font-size: 14px; }
+    .activity-time { font-size: 12px; color: var(--text-2); }
+
+    /* Mobile */
+    .hamburger { display: none; position: fixed; top: 16px; left: 16px; z-index: 60; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; cursor: pointer; color: var(--text); }
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .template-grid { grid-template-columns: repeat(2, 1fr); }
+      .category-breakdown { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .hamburger { display: block; }
+      .main { margin-left: 0; padding: 70px 20px 20px; }
+      .template-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row { grid-template-columns: 1fr; }
+      .package-product-select { grid-template-columns: 1fr; }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-2); }
+    .empty-state p { margin-top: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <h1>🛠️ Side Hustle Kit</h1>
+    <p>Build · Sell · Scale</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-view="dashboard">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" data-view="gallery">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Template Gallery
+    </div>
+    <div class="nav-item" data-view="builder">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Product Builder
+    </div>
+    <div class="nav-item" data-view="packages">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      Package Builder
+    </div>
+    <div class="nav-item" data-view="pricing">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4"/></svg>
+      Pricing Calculator
+    </div>
+    <div class="nav-item" data-view="products">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      My Products
+    </div>
+    <div class="nav-item" data-view="stats">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      Stats Dashboard
+    </div>
+    <div class="nav-item" data-view="settings">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Settings
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="stat-row"><span>Products</span><span class="stat-val" id="sidebar-products">0</span></div>
+    <div class="stat-row"><span>Revenue</span><span class="stat-val" id="sidebar-revenue">$0</span></div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- DASHBOARD -->
+  <div class="view active" id="view-dashboard">
+    <h1>Dashboard</h1>
+    <p style="color:var(--text-2);margin-top:4px" id="dash-date"></p>
+
+    <div class="stats-grid mt-24">
+      <div class="stat-card"><div class="label">Total Products</div><div class="value" id="stat-total-products">0</div></div>
+      <div class="stat-card"><div class="label">Total Revenue</div><div class="value" id="stat-total-revenue">$0</div></div>
+      <div class="stat-card"><div class="label">Packages</div><div class="value" id="stat-packages">0</div></divdiv>
+      <div class="stat-card"><div class="label">Avg Price</div><div class="value" id="stat-avg-price">$0</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="card">
+        <div class="card-header"><h2>Quick Actions</h2></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="switchView('builder')">+ New Product</button>
+          <button class="btn btn-secondary" onclick="switchView('packages')">+ New Package</button>
+          <button class="btn btn-ghost" onclick="switchView('gallery')">Browse Templates</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Recent Activity</h2></div>
+        <div id="activity-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLATE GALLERY -->
+  <div class="view" id="view-gallery">
+    <h1>Template Gallery</h1>
+    <p style="color:var(--text-2);margin-top:4px">Pre-built templates to get you started fast</p>
+
+    <div class="search-bar mt-24">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="gallery-search" placeholder="Search templates..." oninput="renderGallery()">
+    </div>
+    <div class="gallery-filters" id="gallery-filters">
+      <button class="filter-btn active" data-cat="all" onclick="setGalleryFilter('all')">All</button>
+      <button class="filter-btn" data-cat="business" onclick="setGalleryFilter('business')">Business</button>
+      <button class="filter-btn" data-cat="design" onclick="setGalleryFilter('design')">Design Assets</button>
+      <button class="filter-btn" data-cat="printable" onclick="setGalleryFilter('printable')">Printables</button>
+      <button class="filter-btn" data-cat="prompt" onclick="setGalleryFilter('prompt')">Prompts</button>
+    </div>
+    <div class="template-grid" id="template-grid"></div>
+  </div>
+
+  <!-- PRODUCT BUILDER WIZARD -->
+  <div class="view" id="view-builder">
+    <h1>Product Builder</h1>
+    <div class="wizard-progress mt-24">
+      <div><div class="wizard-step active" data-step="1"></div><div class="wizard-step-label">Product Info</div></div>
+      <div><div class="wizard-step" data-step="2"></div><div class="wizard-step-label">Details</div></div>
+      <div><div class="wizard-step" data-step="3"></div><div class="wizard-step-label">Pricing</div></div>
+      <div><div class="wizard-step" data-step="4"></div><div class="wizard-step-label">Preview</div></div>
+    </div>
+
+    <div class="wizard-body" id="wizard-body"></div>
+
+    <div class="wizard-nav">
+      <button class="btn btn-ghost" id="wiz-back" onclick="wizardPrev()" style="visibility:hidden">← Back</button>
+      <button class="btn btn-primary" id="wiz-next" onclick="wizardNext()">Next →</button>
+    </div>
+  </div>
+
+  <!-- PACKAGE BUILDER -->
+  <div class="view" id="view-packages">
+    <h1>Package Builder</h1>
+    <p style="color:var(--text-2);margin-top:4px">Bundle multiple products together at a discount</p>
+
+    <div class="card mt-24">
+      <div class="card-header"><h2>Select Products</h2></div>
+      <div class="package-product-select" id="pkg-products"></div>
+    </div>
+
+    <div class="card">
+      <h2>Package Details</h2>
+      <div class="form-group mt-16">
+        <label>Package Name</label>
+        <input type="text" id="pkg-name" placeholder="e.g. Ultimate Bundle">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="pkg-desc" placeholder="What's included in this package?"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Package Price ($)</label>
+          <input type="number" id="pkg-price" placeholder="49.99" min="0">
+        </div>
+        <div class="form-group">
+          <label>Discount</label>
+          <div style="padding:12px 0;font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--accent)" id="pkg-discount-pct">0% off</div>
+        </div>
+      </div>
+      <div class="pkg-savings" id="pkg-savings" style="display:none"></div>
+      <button class="btn btn-primary mt-16" onclick="savePackage()">Create Package</button>
+    </div>
+  </div>
+
+  <!-- PRICING CALCULATOR -->
+  <div class="view" id="view-pricing">
+    <h1>Pricing Calculator</h1>
+    <p style="color:var(--text-2);margin-top:4px">Know your true take-home before launching</p>
+
+    <div class="card mt-24">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Base Price ($)</label>
+          <input type="number" id="calc-base" placeholder="49.99" min="0" oninput="calcPricing()">
+        </div>
+        <div class="form-group">
+          <label>Desired Profit Margin (%)</label>
+          <input type="number" id="calc-margin" placeholder="30" value="30" min="0" max="100" oninput="calcPricing()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Platform Fee (%)</label>
+          <input type="number" id="calc-platform" value="10" min="0" max="100" oninput="calcPricing()">
+        </div>
+        <div class="form-group">
+          <label>Processor Fee (%)</label>
+          <input type="number" id="calc-processor" value="2.9" min="0" max="100" oninput="calcPricing()">
+        </div>
+      </div>
+      <div class="calc-result" id="calc-result">
+        <div class="calc-row total"><span class="label">Your Take-Home (per sale)</span><span class="mono" id="calc-takehome">$0.00</span></div>
+        <div class="calc-row"><span class="label">Base Price</span><span class="mono" id="calc-base-out">$0.00</span></div>
+        <div class="calc-row"><span class="label">Platform Fee (-<span id="calc-pf-pct">10</span>%)</span><span class="mono" id="calc-pf">-$0.00</span></div>
+        <div class="calc-row"><span class="label">Processor Fee (-<span id="calc-pp-pct">2.9</span>% + $0.30)</span><span class="mono" id="calc-pp">-$0.00</span></div>
+        <div class="calc-row"><span class="label">Recommended Price for <span id="calc-margin-out">30</span>% margin</span> class="mono" id="calc-recommended" style="color:var(--primary);font-size:18px;font-weight:700">$0.00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY PRODUCTS -->
+  <div class="view" id="view-products">
+    <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <h1>My Products</h1>
+      <button class="btn btn-primary" onclick="switchView('builder')">+ New Product</button>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS DASHBOARD -->
+  <div class="view" id="view-stats">
+    <h1>Stats Dashboard</h1>
+    <p style="color:var(--text-2);margin-top:4px">Your performance at a glance</p>
+
+    <div class="stats-grid mt-24">
+      <div class="stat-card"><div class="label">Total Revenue</div><div class="value" id="s-total-rev">$0</div></div>
+      <div class="stat-card"><div class="label">Total Products</div><div class="value" id="s-total-prod">0</div></div>
+      <div class="stat-card"><div class="label">Published</div><div class="value" id="s-published">0</div></div>
+      <div class="stat-card"><div class="label">Drafts</div><div class="value" id="s-drafts">0</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Revenue (Last 30 Days)</h2>
+      <div class="chart-area">
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Top Products</h2>
+      <div class="top-products" id="top-products"></div>
+    </div>
+
+    <div class="card">
+      <h2>Category Breakdown</h2>
+      <div class="category-breakdown" id="cat-breakdown"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="view" id="view-settings">
+    <h1>Settings</h1>
+    <div class="card mt-24">
+      <h2>Workspace</h2>
+      <p style="color:var(--text-2);font-size:14px;margin-top:4px">Manage your Side Hustle Kit data</p>
+      <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="exportAllData()">📥 Export All Data</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">📤 Import Data</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+    <div class="danger-zone">
+      <h3>⚠️ Danger Zone</h3>
+      <p style="color:var(--text-2);font-size:14px;margin-bottom:16px">These actions are irreversible.</p>
+      <button class="btn btn-danger" onclick="resetAllData()">🗑️ Reset All Data</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- TEMPLATE MODAL -->
+<div id="tpl-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center;padding:20px">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto">
+    <div id="tpl-modal-content"></div>
+    <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="document.getElementById('tpl-modal').style.display='none'">Close</button>
+      <button class="btn btn-primary" id="tpl-use-btn" onclick="useTemplate()">Use Template</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DATA LAYER =====
+const LS_KEYS = { products:'sidehustlekit_products', packages:'sidehustlekit_packages', stats:'sidehustlekit_stats', settings:'sidehustlekit_settings' };
+function loadData(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+function saveData(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) { alert('Storage error: ' + e.message); } }
+function getProducts() { return JSON.parse(localStorage.getItem(LS_KEYS.products)) || []; }
+function getPackages() { return JSON.parse(localStorage.getItem(LS_KEYS.packages)) || []; }
+function getStats() { return JSON.parse(localStorage.getItem(LS_KEYS.stats)) || { revenue: [], sales: [] }; }
+
+// ===== NAVIGATION =====
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const view = item.dataset.view;
+    switchView(view);
+    document.querySelector('.sidebar').classList.remove('open');
+  });
+});
+
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelector(`.nav-item[data-view="${name}"]`)?.classList.add('active');
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'gallery') renderGallery();
+  if (name === 'products') renderProducts();
+  if (name === 'stats') renderStats();
+  if (name === 'pricing') calcPricing();
+}
+
+// ===== TEMPLATES =====
+const TEMPLATES = [
+  { id:'t1', name:'Invoice Template Pro', category:'business', price:12, desc:'Professional invoice with auto-calculations', includes:['Excel file','Google Sheets version','PDF guide'], format:'Excel / Google Sheets' },
+  { id:'t2', name:'Business Plan Canvas', category:'business', price:19, desc:'One-page business model canvas', includes:['Editable PDF','Notion template','PowerPoint'], format:'PDF + Editable' },
+  { id:'t3', name:'Social Media Kit', category:'design', price:25, desc:'150+ branded templates for IG, TikTok, LinkedIn', includes:['Canva links','PNG exports','Style guide'], format:'Canva + PNG' },
+  { id:'t4', name:'Logo Design Bundle', category:'design', price:35, desc:'50 logo variations, all source files', includes:['SVG','PNG','AI files'], format:'Vector + Raster' },
+  { id:'t5', name:'Meal Planner Printable', category:'printable', price:8, desc:'Weekly meal planner A4/Letter', includes:['PDF','Printable JPG','A5 version'], format:'PDF' },
+  { id:'t6', name:'Habit Tracker 2026', category:'printable', price:6, desc:'Annual habit tracking wall calendar', includes:['A3 PDF','A4 PDF','Daily strip'], format:'PDF' },
+  { id:'t7', name:'ChatGPT Prompts Pack', category:'prompt', price:15, desc:'300+ prompts for creators, devs, marketers', includes:['Notion database','PDF','TXT'], format:'Notion + PDF' },
+  { id:'t8', name:'Midjourney Mastery', category:'prompt', price:22, desc:'Advanced MJ prompts for photography, art, design', includes:['300+ prompts','Style guide','Parameter cheat sheet'], format:'PDF' },
+];
+
+const catThumbs = { business:'📊', design:'🎨', printable:'🖨️', prompt:'💡' };
+
+let galleryFilter = 'all';
+let selectedTemplate = null;
+
+function setGalleryFilter(cat) {
+  galleryFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  renderGallery();
+}
+
+function renderGallery() {
+  const grid = document.getElementById('template-grid');
+  const search = document.getElementById('gallery-search').value.toLowerCase();
+  let filtered = TEMPLATES.filter(t => {
+    const matchCat = galleryFilter === 'all' || t.category === galleryFilter;
+    const matchSearch = t.name.toLowerCase().includes(search) || t.desc.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><p>No templates match your search.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(t => `
+    <div class="template-card" onclick="openTemplate('${t.id}')">
+      <div class="template-thumb" style="background:var(--surface-el)">${catThumbs[t.category]}</div>
+      <div class="template-body">
+        <h3>${t.name}</h3>
+        <p style="font-size:13px;color:var(--text-2);margin-top:4px">${t.desc}</p>
+        <div class="template-meta">
+          <span class="badge badge-${t.category}">${t.category}</span>
+          <span class="template-price">$${t.price}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openTemplate(id) {
+  selectedTemplate = TEMPLATES.find(t => t.id === id);
+  const m = document.getElementById('tpl-modal');
+  m.style.display = 'flex';
+  document.getElementById('tpl-modal-content').innerHTML = `
+    <div style="font-size:48px;margin-bottom:16px;text-align:center">${catThumbs[selectedTemplate.category]}</div>
+    <h2 style="font-size:22px">${selectedTemplate.name}</h2>
+    <p style="color:var(--text-2);margin-top:8px">${selectedTemplate.desc}</p>
+    <div style="margin-top:16px"><span class="badge badge-${selectedTemplate.category}">${selectedTemplate.category}</span></div>
+    <div style="margin-top:16px">
+      <p style="font-size:13px;color:var(--text-2);font-weight:600;margin-bottom:8px">WHAT'S INCLUDED</p>
+      ${selectedTemplate.includes.map(i => `<div style="display:flex;gap:8px;font-size:14px;padding:6px 0"><span style="color:var(--accent)">✓</span>${i}</div>`).join('')}
+    </div>
+    <div style="margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--primary)">$${selectedTemplate.price}</div>`;
+}
+
+function useTemplate() {
+  document.getElementById('tpl-modal').style.display = 'none';
+  wizardFromTemplate(selectedTemplate);
+  switchView('builder');
+}
+
+// ===== WIZARD =====
+let wizardStep = 1;
+let wizardData = { category: 'business', status: 'draft', includes: [], format: '' };
+
+function initWizard() {
+  wizardStep = 1;
+  wizardData = { category: 'business', status: 'draft', includes: [], format: '' };
+  renderWizardStep();
+}
+
+function renderWizardStep() {
+  document.querySelectorAll('.wizard-step').forEach((el, i) => {
+    el.className = 'wizard-step ' + (i+1 < wizardStep ? 'done' : i+1 === wizardStep ? 'active' : '');
+  });
+  document.getElementById('wiz-back').style.visibility = wizardStep > 1 ? 'visible' : 'hidden';
+  document.getElementById('wiz-next').textContent = wizardStep === 4 ? '💾 Save Product' : 'Next →';
+
+  const body = document.getElementById('wizard-body');
+  if (wizardStep === 1) {
+    body.innerHTML = `
+      <div class="card">
+        <h2>Product Info</h2>
+        <div class="form-group mt-16"><label>Product Name</label><input type="text" id="w-name" placeholder="e.g. Ultimate Canva Template Pack" value="${wizardData.name||''}"></div>
+        <div class="form-group"><label>Description</label><textarea id="w-desc" placeholder="Describe what buyers get...">${wizardData.description||''}</textarea></div>
+        <div class="form-group"><label>Category</label>
+          <select id="w-cat" onchange="wizardData.category=this.value">
+            <option value="business" ${wizardData.category==='business'?'selected':''}>Business Templates</option>
+            <option value="design" ${wizardData.category==='design'?'selected':''}>Design Assets</option>
+            <option value="printable" ${wizardData.category==='printable'?'selected':''}>Printables</option>
+            <option value="prompt" ${wizardData.category==='prompt'?'selected':''}>Prompts</option>
+          </select>
+        </div>
+      </div>`;
+  } else if (wizardStep === 2) {
+    body.innerHTML = `
+      <div class="card">
+        <h2>Product Details</h2>
+        <div class="form-group mt-16"><label>What's Included (one per line)</label>
+          <textarea id="w-includes" placeholder="Layered PSD file&#10;Readme PDF&#10;Bonus cheat sheet">${(wizardData.includes||[]).join('\n')}</textarea>
+        </div>
+        <div class="form-group"><label>File Format</label><input type="text" id="w-format" placeholder="e.g. PDF, ZIP, Canva Link" value="${wizardData.format||''}"></div>
+      </div>`;
+  } else if (wizardStep === 3) {
+    body.innerHTML = `
+      <div class="card">
+        <h2>Pricing</h2>
+        <div class="form-row mt-16">
+          <div class="form-group"><label>Base Price ($)</label><input type="number" id="w-price" placeholder="29.99" min="0" value="${wizardData.price||''}"></div>
+          <div class="form-group"><label>Status</label>
+            <select id="w-status">
+              <option value="draft" ${wizardData.status==='draft'?'selected':''}>Draft</option>
+              <option value="published" ${wizardData.status==='published'?'selected':''}>Published</option>
+            </select>
+          </div>
+        </div>
+      </div>`;
+  } else if (wizardStep === 4) {
+    const name = document.getElementById('w-name')?.value || wizardData.name || '';
+    const desc = document.getElementById('w-desc')?.value || wizardData.description || '';
+    const price = parseFloat(document.getElementById('w-price')?.value) || wizardData.price || 0;
+    const cat = wizardData.category;
+    const includes = (document.getElementById('w-includes')?.value || '').split('\n').filter(i => i.trim());
+    const format = document.getElementById('w-format')?.value || wizardData.format || '';
+    const status = document.getElementById('w-status')?.value || wizardData.status || 'draft';
+    body.innerHTML = `
+      <div class="card">
+        <h2>Preview & Save</h2>
+        <div class="product-summary">
+          <div class="product-summary-row"><span class="label">Name</span><span class="val">${name||'—'}</span></div>
+          <div class="product-summary-row"><span class="label">Category</span><span class="badge badge-${cat}">${cat}</span></div>
+          <div class="product-summary-row"><span class="label">Price</span><span class="val mono">$${price.toFixed(2)}</span></div>
+          <div class="product-summary-row"><span class="label">Status</span><span class="badge badge-${status}">${status}</span></div>
+          <div class="product-summary-row"><span class="label">Format</span><span class="val">${format||'—'}</span></div>
+          ${includes.length ? `<div class="product-summary-row"><span class="label">Includes</span><span class="val">${includes.length} item${includes.length>1?'s':''}</span></div>` : ''}
+        </div>
+        ${!name || !price ? '<p style="color:var(--danger);margin-top:12px;font-size:14px">⚠️ Please fill in product name and price before saving.</p>' : ''}
+      </div>`;
+  }
+}
+
+function wizardNext() {
+  if (wizardStep < 4) {
+    // Capture data from current step
+    if (wizardStep === 1) {
+      wizardData.name = document.getElementById('w-name')?.value || '';
+      wizardData.description = document.getElementById('w-desc')?.value || '';
+      wizardData.category = document.getElementById('w-cat')?.value || 'business';
+    } else if (wizardStep === 2) {
+      wizardData.includes = (document.getElementById('w-includes')?.value || '').split('\n').filter(i => i.trim());
+      wizardData.format = document.getElementById('w-format')?.value || '';
+    } else if (wizardStep === 3) {
+      wizardData.price = parseFloat(document.getElementById('w-price')?.value) || 0;
+      wizardData.status = document.getElementById('w-status')?.value || 'draft';
+    }
+    wizardStep++;
+    renderWizardStep();
+  } else {
+    saveWizardProduct();
+  }
+}
+
+function wizardPrev() {
+  if (wizardStep > 1) { wizardStep--; renderWizardStep(); }
+}
+
+function saveWizardProduct() {
+  const name = wizardData.name;
+  const price = wizardData.price;
+  if (!name || !price) { alert('Please fill in name and price.'); return; }
+  const products = getProducts();
+  products.unshift({
+    id: Date.now(), name, description: wizardData.description, category: wizardData.category,
+    price, includes: wizardData.includes, format: wizardData.format, status: wizardData.status,
+    createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+  });
+  saveData(LS_KEYS.products, products);
+  addActivity('Created product: ' + name);
+  updateSidebarStats();
+  wizardStep = 1; wizardData = {};
+  switchView('products');
+}
+
+function wizardFromTemplate(tpl) {
+  wizardStep = 1;
+  wizardData = { name: tpl.name + ' (Custom)', description: tpl.desc, category: tpl.category, price: tpl.price, includes: tpl.includes, format: tpl.format, status: 'draft' };
+  renderWizardStep();
+}
+
+// ===== PACKAGES =====
+let pkgSelected = [];
+
+function renderPackages() {
+  const container = document.getElementById('pkg-products');
+  const products = getProducts();
+  if (products.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-2);grid-column:1/-1">No products yet. Create some first!</p>';
+    return;
+  }
+  container.innerHTML = products.map(p => `
+    <label class="pkg-prod-item ${pkgSelected.includes(p.id)?'selected':''}" onclick="togglePkgProduct(${p.id})">
+      <input type="checkbox" ${pkgSelected.includes(p.id)?'checked':''} onclick="event.stopPropagation()">
+      <div>
+        <div style="font-weight:600;font-size:14px">${p.name}</div>
+        <div style="font-size:12px;color:var(--text-2)">$${p.price.toFixed(2)}</div>
+      </div>
+    </label>`).join('');
+}
+
+function togglePkgProduct(id) {
+  if (pkgSelected.includes(id)) pkgSelected = pkgSelected.filter(i => i !== id);
+  else pkgSelected.push(id);
+  renderPackages();
+  updatePkgDiscount();
+}
+
+function updatePkgDiscount() {
+  const price = parseFloat(document.getElementById('pkg-price').value) || 0;
+  const products = getProducts();
+  const total = products.filter(p => pkgSelected.includes(p.id)).reduce((s, p) => s + p.price, 0);
+  const savings = total > 0 ? Math.round((1 - price / total) * 100) : 0;
+  const savingsEl = document.getElementById('pkg-savings');
+  if (pkgSelected.length > 0 && price > 0 && savings > 0) {
+    savingsEl.style.display = 'block';
+    savingsEl.textContent = `🎉 Buyers save ${savings}% compared to buying separately ($${total.toFixed(2)} value)`;
+  } else { savingsEl.style.display = 'none'; }
+  document.getElementById('pkg-discount-pct').textContent = savings + '% off';
+}
+
+document.getElementById('pkg-price')?.addEventListener('input', updatePkgDiscount);
+
+function savePackage() {
+  const name = document.getElementById('pkg-name').value.trim();
+  const desc = document.getElementById('pkg-desc').value.trim();
+  const price = parseFloat(document.getElementById('pkg-price').value) || 0;
+  if (!name || pkgSelected.length === 0) { alert('Please add a name and select at least one product.'); return; }
+  const products = getProducts();
+  const includedProds = products.filter(p => pkgSelected.includes(p.id));
+  const packages = getPackages();
+  packages.unshift({ id: Date.now(), name, description: desc, price, productIds: [...pkgSelected], includedProducts: includedProds, createdAt: new Date().toISOString() });
+  saveData(LS_KEYS.packages, packages);
+  addActivity('Created package: ' + name);
+  pkgSelected = [];
+  document.getElementById('pkg-name').value = '';
+  document.getElementById('pkg-desc').value = '';
+  document.getElementById('pkg-price').value = '';
+  updateSidebarStats();
+  renderPackages();
+  alert('Package created!');
+}
+
+// ===== PRICING CALCULATOR =====
+function calcPricing() {
+  const base = parseFloat(document.getElementById('calc-base').value) || 0;
+  const margin = parseFloat(document.getElementById('calc-margin').value) || 30;
+  const platformFee = parseFloat(document.getElementById('calc-platform').value) || 10;
+  const procFee = parseFloat(document.getElementById('calc-processor').value) || 2.9;
+
+  const pf = base * platformFee / 100;
+  const pp = base * procFee / 100 + 0.30;
+  const takehome = base - pf - pp;
+  const neededPrice = base > 0 ? base / (1 - (platformFee + procFee) / 100) * (1 - margin / 100) : 0;
+
+  document.getElementById('calc-takehome').textContent = '$' + takehome.toFixed(2);
+  document.getElementById('calc-base-out').textContent = '$' + base.toFixed(2);
+  document.getElementById('calc-pf').textContent = '-$' + pf.toFixed(2);
+  document.getElementById('calc-pp').textContent = '-$' + pp.toFixed(2);
+  document.getElementById('calc-pf-pct').textContent = platformFee;
+  document.getElementById('calc-pp-pct').textContent = procFee;
+  document.getElementById('calc-margin-out').textContent = margin;
+  document.getElementById('calc-recommended').textContent = '$' + neededPrice.toFixed(2);
+}
+
+// ===== MY PRODUCTS =====
+function renderProducts() {
+  const products = getProducts();
+  const tbody = document.getElementById('products-tbody');
+  if (products.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-2);padding:40px">No products yet. <button class="btn btn-primary btn-sm" onclick="switchView(\'builder\')">Create your first</button></td></tr>';
+    return;
+  }
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong></td>
+      <td><span class="badge badge-${p.category}">${p.category}</span></td>
+      <td class="mono">$${p.price.toFixed(2)}</td>
+      <td><span class="badge badge-${p.status}">${p.status}</span></td>
+      <td style="color:var(--text-2)">${new Date(p.createdAt).toLocaleDateString()}</td>
+      <td><div class="table-actions">
+        <button class="btn btn-ghost btn-sm" onclick="toggleProductStatus(${p.id})">${p.status==='draft'?'Publish':'Unpublish'}</button>
+        <button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="deleteProduct(${p.id})">Delete</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function toggleProductStatus(id) {
+  const products = getProducts().map(p => p.id === id ? { ...p, status: p.status === 'draft' ? 'published' : 'draft', updatedAt: new Date().toISOString() } : p);
+  saveData(LS_KEYS.products, products);
+  renderProducts();
+}
+
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  const products = getProducts().filter(p => p.id !== id);
+  saveData(LS_KEYS.products, products);
+  updateSidebarStats();
+  renderProducts();
+}
+
+// ===== STATS =====
+function renderStats() {
+  const products = getProducts();
+  const stats = getStats();
+  const published = products.filter(p => p.status === 'published').length;
+  const drafts = products.filter(p => p.status === 'draft').length;
+  const revenue = stats.revenue || [];
+  const totalRev = revenue.reduce((s, r) => s + r, 0);
+
+  document.getElementById('s-total-rev').textContent = '$' + totalRev.toFixed(2);
+  document.getElementById('s-total-prod').textContent = products.length;
+  document.getElementById('s-published').textContent = published;
+  document.getElementById('s-drafts').textContent = drafts;
+
+  // Bar chart
+  const chart = document.getElementById('bar-chart');
+  const days = 14;
+  const labels = [];
+  const vals = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    labels.push(d.getDate());
+    vals.push(Math.random() * 50 + (i === 0 ? 30 : 0));
+  }
+  const max = Math.max(...vals, 1);
+  chart.innerHTML = vals.map((v, i) => `<div class="bar-col"><div class="bar" style="height:${(v/max)*120}px"></div><div class="bar-label">${labels[i]}</div></div>`).join('');
+
+  // Top products
+  const top = document.getElementById('top-products');
+  const sorted = [...products].sort((a, b) => b.price - a.price).slice(0, 5);
+  top.innerHTML = sorted.length === 0 ? '<p style="color:var(--text-2)">No products yet.</p>' : sorted.map(p => `
+    <div class="top-prod-item">
+      <div><strong>${p.name}</strong><div style="font-size:12px;color:var(--text-2)">${p.category}</div></div>
+      <span class="mono" style="color:var(--primary)">$${p.price.toFixed(2)}</span>
+    </div>`).join('');
+
+  // Category breakdown
+  const cats = ['business', 'design', 'printable', 'prompt'];
+  const catNames = { business:'Business', design:'Design', printable:'Printables', prompt:'Prompts' };
+  document.getElementById('cat-breakdown').innerHTML = cats.map(c => {
+    const count = products.filter(p => p.category === c).length;
+    return `<div class="cat-chip"><div class="cat-name">${catNames[c]}</div><div class="cat-count">${count}</div></div>`;
+  }).join('');
+}
+
+// ===== DASHBOARD =====
+function renderDashboard() {
+  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  const products = getProducts();
+  const packages = getPackages();
+  const revenue = (getStats().revenue || []).reduce((s, r) => s + r, 0);
+  const avgPrice = products.length > 0 ? products.reduce((s, p) => s + p.price, 0) / products.length : 0;
+
+  document.getElementById('stat-total-products').textContent = products.length;
+  document.getElementById('stat-total-revenue').textContent = '$' + revenue.toFixed(2);
+  document.getElementById('stat-packages').textContent = packages.length;
+  document.getElementById('stat-avg-price').textContent = '$' + avgPrice.toFixed(2);
+
+  // Activity
+  const recent = [...products.slice(0, 3), ...packages.slice(0, 2)].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
+  const activityList = document.getElementById('activity-list');
+  if (recent.length === 0) {
+    activityList.innerHTML = '<p style="color:var(--text-2);font-size:14px">No recent activity. Create your first product!</p>';
+  } else {
+    activityList.innerHTML = recent.map(item => {
+      const isPkg = !!item.productIds;
+      const label = isPkg ? `Package: ${item.name}` : `Product: ${item.name}`;
+      const time = new Date(item.createdAt).toLocaleDateString();
+      return `<div class="activity-item"><div class="activity-dot" style="background:${isPkg?'var(--secondary)':'var(--primary)'}"></div><div class="activity-text">${label}</div><div class="activity-time">${time}</div></div>`;
+    }).join('');
+  }
+}
+
+// ===== ACTIVITY =====
+function addActivity(text) {
+  let activities = JSON.parse(localStorage.getItem('sidehustlekit_activities') || '[]');
+  activities.unshift({ text, time: new Date().toISOString() });
+  activities = activities.slice(0, 20);
+  localStorage.setItem('sidehustlekit_activities', JSON.stringify(activities));
+}
+
+// ===== SIDEBAR STATS =====
+function updateSidebarStats() {
+  const products = getProducts();
+  const revenue = (getStats().revenue || []).reduce((s, r) => s + r, 0);
+  document.getElementById('sidebar-products').textContent = products.length;
+  document.getElementById('sidebar-revenue').textContent = '$' + revenue.toFixed(0);
+}
+
+// ===== DATA IMPORT/EXPORT =====
+function exportAllData() {
+  const data = { exportedAt: new Date().toISOString(), products: getProducts(), packages: getPackages(), stats: getStats() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'sidehustlekit-backup-' + new Date().toISOString().split('T')[0] + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+function importData(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (data.products) saveData(LS_KEYS.products, data.products);
+      if (data.packages) saveData(LS_KEYS.packages, data.packages);
+      if (data.stats) saveData(LS_KEYS.stats, data.stats);
+      updateSidebarStats();
+      switchView('dashboard');
+      alert('Data imported successfully!');
+    } catch(err) { alert('Invalid file: ' + err.message); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function resetAllData() {
+  if (!confirm('Delete ALL data? This cannot be undone.')) return;
+  if (!confirm('Are you sure? All products, packages, and stats will be permanently deleted.')) return;
+  Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+  localStorage.removeItem('sidehustlekit_activities');
+  updateSidebarStats();
+  switchView('dashboard');
+  alert('All data has been reset.');
+}
+
+// ===== INIT =====
+function init() {
+  updateSidebarStats();
+  initWizard();
+  renderDashboard();
+  renderGallery();
+  renderPackages();
+  // Seed some sample data if empty
+  if (getProducts().length === 0) {
+    const sampleProducts = [
+      { id: 1, name: 'Invoice Template Pro', description: 'Professional invoice with auto-calculations', category: 'business', price: 12, includes: ['Excel file','Google Sheets version'], format: 'Excel / Google Sheets', status: 'published', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+      { id: 2, name: 'Social Media Kit', description: '150+ branded templates', category: 'design', price: 25, includes: ['Canva links','PNG exports'], format: 'Canva + PNG', status: 'published', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+      { id: 3, name: 'ChatGPT Prompts Pack', description: '300+ prompts for creators', category: 'prompt', price: 15, includes: ['Notion database','PDF'], format: 'Notion + PDF', status: 'draft', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
+    ];
+    saveData(LS_KEYS.products, sampleProducts);
+    saveData(LS_KEYS.stats, { revenue: [25, 40, 15, 30, 12], sales: [1, 2, 1, 1, 1] });
+    updateSidebarStats();
+  }
+}
+
+init();
+</script>
+</body>
+</html>
